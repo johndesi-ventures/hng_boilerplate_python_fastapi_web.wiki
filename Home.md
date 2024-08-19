@@ -194,28 +194,3 @@ For organization-wide management, create a PAT with the necessary permissions:
 2. **Auto-Scaling**:
    - Configure the GitHub Actions Runner Controller to automatically scale the number of runner pods based on job queues if needed.
 
-## Step 7: Documentation
-
-1. **Document the Setup Process**:
-   - Provide detailed documentation of the entire setup process, including:
-     - Steps followed
-     - Configuration details (e.g., YAML files, secrets)
-     - Any issues encountered and their resolutions
-
-2. **Workflow Examples**:
-   - Include example GitHub Actions workflows that demonstrate the usage of self-hosted runners.
-
-3. **Verification**:
-   - Provide screenshots or logs showing successful workflow executions using the self-hosted runners.
-
-## Deliverables
-
-- **Kubernetes Manifests**: Provide all YAML files used to deploy the GitHub Actions Runner Controller and the runners.
-- **Documentation**: Submit a detailed report covering the entire setup process, including any issues faced and their resolutions.
-- **Workflow Examples**: Provide sample workflows that utilize the self-hosted runners.
-- **Verification Logs/Screenshots**: Include evidence of successful workflow runs.
-
-## Conclusion
-
-By following the steps outlined in this documentation, you will successfully set up self-hosted GitHub Actions runners on a Kubernetes cluster, enabling scalable and manageable CI/CD pipelines. This setup not only demonstrates your proficiency with Kubernetes and CI/CD tools but also prepares you for more advanced DevOps tasks in your internship program.
-
