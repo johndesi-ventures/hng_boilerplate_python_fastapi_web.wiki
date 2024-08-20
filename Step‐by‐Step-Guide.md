@@ -26,13 +26,15 @@ Configure the runner
 
 Create a deployment configuration for the GitHub Actions runners in the arc-runners namespace. 
 
-`apiVersion: actions.summerwind.dev/v1alpha1`
-`kind: Runner`
-`metadata:`
-  `name: my-runner`
-  `namespace: arc-runners`
-`spec:`
-  `repository: johndesi-ventures/hng_boilerplate_python_fastapi_web`
+```bash
+apiVersion: actions.summerwind.dev/v1alpha1
+kind: Runner
+metadata:
+  name: my-runner
+  namespace: arc-runners
+spec:
+  repository: johndesi-ventures/hng_boilerplate_python_fastapi_web
+```
 
 
 
