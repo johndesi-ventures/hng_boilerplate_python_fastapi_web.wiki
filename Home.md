@@ -203,7 +203,8 @@ Error from server (InternalError): error when creating "runner.yaml": Internal e
 
 I had to delete these to fix it: 
 
-```kubectl delete validatingwebhookconfiguration validating-webhook-configuration
+```bash
+kubectl delete validatingwebhookconfiguration validating-webhook-configuration
 kubectl delete mutatingwebhookconfiguration mutating-webhook-configuration
 kubectl delete mutatingwebhookconfiguration actions-runner-controller-mutating-webhook-configuration
 kubectl delete validatingwebhookconfiguration actions-runner-controller-validating-webhook-configuration```
