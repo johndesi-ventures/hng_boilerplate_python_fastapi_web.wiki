@@ -200,16 +200,15 @@ I had some blockers during the set up.
 
 I was getting this error after running this command
 
-```bash
-kubectl create -f runner.yaml```
+`kubectl create -f runner.yaml`
 
 ```Error from server (InternalError): error when creating "runner.yaml": Internal error occurred: failed calling webhook "mutate.runnerdeployment.actions.summerwind.dev": failed to call webhook: Post "https://webhook-service.actions-runner-system.svc:443/mutate-actions-summerwind-dev-v1alpha1-runnerdeployment?timeout=10s": dial tcp 10.107.250.97:443: connect: connection refused```
 
 I had to delete these to fix it: 
 
-```bash
-kubectl delete validatingwebhookconfiguration validating-webhook-configuration
-kubectl delete mutatingwebhookconfiguration mutating-webhook-configuration
-kubectl delete mutatingwebhookconfiguration actions-runner-controller-mutating-webhook-configuration
-kubectl delete validatingwebhookconfiguration actions-runner-controller-validating-webhook-configuration```
+
+`kubectl delete validatingwebhookconfiguration validating-webhook-configuration`
+`kubectl delete mutatingwebhookconfiguration mutating-webhook-configuration`
+`kubectl delete mutatingwebhookconfiguration actions-runner-controller-mutating-webhook-configuration`
+`kubectl delete validatingwebhookconfiguration actions-runner-controller-validating-webhook-configuration`
 
