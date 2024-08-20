@@ -56,12 +56,14 @@ The GitHub Actions Runner Controller manages the lifecycle of your self-hosted r
 
 1. **Create a Namespace**:
    - Create a dedicated namespace for the controller:
+
      ```bash
      kubectl create namespace github-actions
      ```
 
 2. **Install the Controller via Helm**:
    - Add the Helm repository for the Actions Runner Controller:
+
      ```bash
      helm repo add actions-runner-controller https://actions-runner-controller.github.io/actions-runner-controller
      ```
@@ -72,12 +74,17 @@ The GitHub Actions Runner Controller manages the lifecycle of your self-hosted r
      ```
 
    - Install the GitHub Actions Runner Controller:
+
      ```bash
      helm install actions-runner-controller actions-runner-controller/actions-runner-controller -n github-actions
      ```
 
+![90](https://github.com/user-attachments/assets/540baa02-18d5-4351-932b-e76e80d5bfb5)
+
+
 3. **Verify Installation**:
    - Ensure that the controller pods are running:
+
      ```bash
      kubectl get pods -n github-actions
      ```
@@ -143,9 +150,13 @@ For organization-wide management, create a PAT with the necessary permissions:
 
 2. **Deploy the Runners**:
    - Apply the manifest to your Kubernetes cluster:
+
      ```bash
      kubectl apply -f runner-deployment.yaml
      ```
+
+
+![91](https://github.com/user-attachments/assets/b3fb8372-32e3-417b-b793-07831348e223)
 
 3. **Verify Runner Registration**:
    - Go back to your GitHub organization and verify that the runners are registered under `Settings` > `Actions` > `Runners`.
@@ -157,14 +168,14 @@ For organization-wide management, create a PAT with the necessary permissions:
 1. **Create a Workflow File**:
    - In your forked repository, create a new file at `.github/workflows/test-runner.yml` with the following content:
 
-   ```yaml
+   ```bash
    name: Test Minikube Runner
 
-   on: [push]
+   on: workflow_dispatch
 
    jobs:
      build:
-       runs-on: [self-hosted, minikube]  # Specify the self-hosted runner
+       runs-on: [self-hosted]  # Specify the self-hosted runner
        steps:
          - name: Checkout code
            uses: actions/checkout@v2
@@ -173,18 +184,24 @@ For organization-wide management, create a PAT with the necessary permissions:
    ```
 
 2. **Push Changes**:
+
    - Commit and push the workflow file to trigger the GitHub Actions workflow.
 
 ### 6.2 Monitor Workflow Execution
 
 1. **Check Workflow Status**:
+
    - Go to the `Actions` tab in your repository and monitor the workflow execution. The workflow should run on your Minikube-hosted self-hosted runner.
 
 2. **Debug Issues**:
    - If the workflow fails, check the logs and ensure that the runner pods are running correctly in your Kubernetes cluster:
+
      ```bash
      kubectl logs -n github-actions <runner-pod-name>
      ```
+
+![92](https://github.com/user-attachments/assets/933ddc94-34e5-4384-aceb-07bfa55cfd0c)
+
 
 ### 6.3 Validate Runner Scaling
 
